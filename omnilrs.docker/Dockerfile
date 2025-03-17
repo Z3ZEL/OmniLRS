@@ -39,14 +39,7 @@ RUN apt-get update && apt-get install -y \
   wget \
   && rm -rf /var/lib/apt/lists/*
 
-RUN /isaac-sim/python.sh -m pip install --upgrade pip
-RUN /isaac-sim/python.sh -m pip install \
-  skyfield \
-  zfpy \
-  numba \
-  gdown \
-  em \
-  lark
+RUN /isaac-sim/python.sh -m pip install skyfield zfpy numba gdown pandas empy lark
 RUN /isaac-sim/python.sh -m pip install gdal==$(gdal-config --version)
 
 # isaac ros2_bridge config
