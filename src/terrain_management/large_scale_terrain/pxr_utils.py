@@ -8,7 +8,7 @@ __status__ = "development"
 
 import os
 
-from pxr import UsdGeom, Gf, Usd, Vt, UsdShade, UsdPhysics
+from pxr import UsdGeom, Gf, Usd, Vt, UsdShade, UsdPhysics, Sdf
 
 from omni.physx.scripts import utils as physx_utils
 import omni
@@ -261,3 +261,24 @@ def load_material(material_name: str, material_path: str):
 def make_rigid(stage: Usd.Stage, path: str):
     prim = stage.GetPrimAtPath(path)
     rigid = UsdPhysics.RigidBodyAPI.Apply(prim)
+
+def load_usd(
+    stage: Usd.Stage,
+    path_to_usd: str,
+    prim_path: str = "/World/ImportedPrim",
+) -> None:
+    """
+    Loads a USD file into the stage.
+
+    Args:
+        stage (Usd.Stage): The stage to load the USD file into.
+        path_to_usd (str): The path to the USD file.
+        prim_path (str, optional): The path where the prim will be created. Defaults to "/World/ImportedPrim".
+    """
+    stage.DefinePrim(prim_path, "Xform")
+    omni.usd.commands.AddReferenceCommand(
+        stage=stage,
+        prim_path=prim_path,
+        reference= Sdf.Reference(
+            path_to_usd)
+    ).do()

@@ -14,10 +14,10 @@ import os
 
 from omni.isaac.core.utils.stage import add_reference_to_stage
 import omni
-
+import carb 
 from pxr import UsdGeom, UsdLux, Gf, Usd
 
-from src.terrain_management.large_scale_terrain.pxr_utils import set_xform_ops, load_material
+from src.terrain_management.large_scale_terrain.pxr_utils import set_xform_ops, load_material, load_usd
 from src.physics.terramechanics_parameters import RobotParameter, TerrainMechanicalParameter
 from src.configurations.stellar_engine_confs import StellarEngineConf, SunConf
 from src.configurations.procedural_terrain_confs import TerrainManagerConf
@@ -107,8 +107,11 @@ class LunaryardController(BaseEnv):
         x, y, z, w = SSTR.from_euler(
             "xyz", [0, self.sun_settings.elevation, self.sun_settings.azimuth - 90], degrees=True
         ).as_quat()
+        carb.log_info(f"Sun settings: {self.sun_settings.elevation}, {self.sun_settings.azimuth}, {x}, {y}, {z}, {w}")
+        d = -10000
+        e = np.tan(np.radians(self.sun_settings.elevation)) * np.abs(d)
         set_xform_ops(
-            self._sun_lux.GetPrim(), Gf.Vec3d(0, 0, 0), Gf.Quatd(0.5, Gf.Vec3d(0.5, -0.5, -0.5)), Gf.Vec3d(1, 1, 1)
+            self._sun_lux.GetPrim(), Gf.Vec3d(d, 0, e), Gf.Quatd(0.5, Gf.Vec3d(0.5, -0.5, -0.5)), Gf.Vec3d(1, 1, 1)
         )
         set_xform_ops(self._sun_prim.GetPrim(), Gf.Vec3d(0, 0, 0), Gf.Quatd(w, Gf.Vec3d(x, y, z)), Gf.Vec3d(1, 1, 1))
 
@@ -128,6 +131,20 @@ class LunaryardController(BaseEnv):
         load_material("Sand", "assets/Textures/Sand.mdl")
         load_material("LunarRegolith8k", "assets/Textures/LunarRegolith8k.mdl")
 
+
+        # Import Custom USD
+        load_usd(self.stage, "assets/USD_Assets/graphs/hapke.usd", "/HapkeGraph")
+
+        guide = self.stage.DefinePrim("/Guide", "Xform")
+        set_xform_ops(
+            guide, Gf.Vec3d(0, 0, 0), Gf.Quatd(1, Gf.Vec3d(0, 0, 0)), Gf.Vec3d(1, 1, 1)
+        )
+        helper_light = UsdLux.DiskLight.Define(
+            self.stage, os.path.join("/HelperLight")
+        )
+        set_xform_ops(
+            helper_light.GetPrim(), Gf.Vec3d(0, 0, 0), Gf.Quatd(1, Gf.Vec3d(0, 0, 0)), Gf.Vec3d(1, 1, 1)
+        )
     def instantiate_scene(self) -> None:
         """
         Instantiates the scene. Applies any operations that need to be done after the scene is built and

@@ -209,9 +209,11 @@ class ROS2_SimulationManager:
         """
         Runs the simulation.
         """
-        from src.environments.camera_manual import set_camera
-        set_camera(self.simulation_app)
-
+        from src.environments.camera_manual import set_camera,publish_camera_info, set_hapke
+        set_hapke()
+        # set_camera(self.simulation_app)
+        # publish_camera_info("camera_info", "camera_frame")
+        # set_camera(self.simulation_app)
 
         self.timeline.play()
         while self.simulation_app.is_running():
