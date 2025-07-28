@@ -23,7 +23,7 @@ stellar_engine_settings:
     minute: 50
   time_scale: 1
   update_interval: 600
-  distance_scale: 0.001
+  # distance_scale: 0.001
 
 sun_settings:
   intensity: 1750.0
@@ -120,6 +120,11 @@ terrain_manager:
       y_size: ${....lunaryard_settings.lab_width}
       densities: [0.025, 0.05, 0.5]
       radius: [[1.5,2.5],[0.75,1.5],[0.25,0.5]]
+      radius_range: [0.5, 20]
+      dist_exp: -2.132
+      dist_coef: 76192.0
+      radius_step: 0.5
+      radius_step_factor: 1.5
       num_repeat: 0
       seed: ${....seed}
 

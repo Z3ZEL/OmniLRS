@@ -120,7 +120,7 @@ def getMixer(requests: dict) -> RequestMixer:
     Returns:
         RequestMixer: The mixer.
     """
-
+    print(f"Requests: {requests} and Shape {requests['req_pos_xy']['layer']['data'].shape}")
     return RequestMixer([requestGenerator(request) for request in requests.values()])
 
 
@@ -396,8 +396,11 @@ class RockManager:
                     # If so collects parent data from the mixer.
                     parents[name] = self.mixers[name].getParents()
                 # Updates the instancer.
-                output = {self.mappings[key]: value for key, value in output.items()}
-                self.instancers[name].setInstanceParameter(**output)
+                try:
+                    output = {self.mappings[key]: value for key, value in output.items()}
+                    self.instancers[name].setInstanceParameter(**output)
+                except Exception as e:
+                    print(f"Error updating instancer {name}: {e}")
 
     def setVisible(self, flag: bool) -> None:
         """

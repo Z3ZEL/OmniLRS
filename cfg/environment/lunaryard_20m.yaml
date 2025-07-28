@@ -235,68 +235,68 @@ rocks_settings:
             name: Uniform
             randomization_space: 1
             seed: ${.......seed}
-    # ejecta_small_rocks:
-    #   seed: ${....seed}
-    #   collections: ["apollo_rocks"] # Where to get the rock models from.
-    #   use_point_instancer: True # If True, the rocks will be instanced using the PointInstancer.
-    #                             # If False, it will use the custom instancer that works for SDG.
-    #   requests: # A list of request used to distribute the rocks.
-    #     req_pos_xy: # The name does not matter.
-    #       attribute: Position
-    #       axes: ["x", "y"]
-    #       layer:
-    #         name: Ejecta
-    #         # data: Is loaded automatically from the DEM.
-    #         mpp_resolution: ${.......lunaryard_settings.resolution}
-    #         output_space: 2
-    #       sampler:
-    #         name: ThomasCluster
-    #         randomization_space: 2
-    #         lambda_parent: 0.13
-    #         lambda_daughter: 1
-    #         sigma: 1
-    #         seed: ${....seed}
+    ejecta_small_rocks:
+      seed: ${....seed}
+      collections: ["apollo_rocks"] # Where to get the rock models from.
+      use_point_instancer: True # If True, the rocks will be instanced using the PointInstancer.
+                                # If False, it will use the custom instancer that works for SDG.
+      requests: # A list of request used to distribute the rocks.
+        req_pos_xy: # The name does not matter.
+          attribute: Position
+          axes: ["x", "y"]
+          layer:
+            name: Ejecta
+            # data: Is loaded automatically from the DEM.
+            mpp_resolution: ${.......lunaryard_settings.resolution}
+            output_space: 2
+          sampler:
+            name: ThomasCluster
+            randomization_space: 2
+            lambda_parent: 0.13
+            lambda_daughter: 1
+            sigma: 1
+            seed: ${....seed}
 
-    #     req_pos_z:
-    #       attribute: Position
-    #       axes: ["z"]
-    #       layer:
-    #         name: Image
-    #         output_space: 1
-    #       sampler:
-    #         name: Image
-    #         randomization_space: 1
-    #         # resolution: Resolution is infered automatically from the loaded DEM.
-    #         # data: Is loaded automatically from the DEM.
-    #         mpp_resolution: ${.......lunaryard_settings.resolution}
+        req_pos_z:
+          attribute: Position
+          axes: ["z"]
+          layer:
+            name: Image
+            output_space: 1
+          sampler:
+            name: Image
+            randomization_space: 1
+            # resolution: Resolution is infered automatically from the loaded DEM.
+            # data: Is loaded automatically from the DEM.
+            mpp_resolution: ${.......lunaryard_settings.resolution}
 
-    #     req_random_z_rot:
-    #       attribute: Orientation
-    #       axes: ["x", "y", "z", "w"]
-    #       layer:
-    #         name: RollPitchYaw
-    #         rmax: 6.28318530718
-    #         rmin: 0
-    #         pmax: 6.28318530718
-    #         pmin: 0
-    #         ymax: 6.28318530718
-    #         ymin: 0
-    #       sampler:
-    #         name: Uniform
-    #         randomization_space: 3
-    #         seed: ${.......seed}
+        req_random_z_rot:
+          attribute: Orientation
+          axes: ["x", "y", "z", "w"]
+          layer:
+            name: RollPitchYaw
+            rmax: 6.28318530718
+            rmin: 0
+            pmax: 6.28318530718
+            pmin: 0
+            ymax: 6.28318530718
+            ymin: 0
+          sampler:
+            name: Uniform
+            randomization_space: 3
+            seed: ${.......seed}
 
-    #     req_scale:
-    #       attribute: Scale
-    #       axes: ["xyz"]
-    #       layer:
-    #         name: Line
-    #         xmin: 2.0
-    #         xmax: 4.0
-    #       sampler:
-    #         name: Uniform
-    #         randomization_space: 1
-    #         seed: ${.......seed}
+        req_scale:
+          attribute: Scale
+          axes: ["xyz"]
+          layer:
+            name: Line
+            xmin: 2.0
+            xmax: 4.0
+          sampler:
+            name: Uniform
+            randomization_space: 1
+            seed: ${.......seed}
 terrain_manager:
   moon_yard:
     crater_generator:

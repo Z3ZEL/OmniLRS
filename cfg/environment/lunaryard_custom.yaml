@@ -11,7 +11,7 @@ enforce_realtime: false
 
 # Stage settings, only edit if you know what you are doing.
 lunaryard_settings:
-  lab_length: 20.0
+  lab_length: 33.0
   lab_width: 20.0
   resolution: 0.025
   coordinates:
@@ -62,7 +62,7 @@ rocks_settings:
             randomization_space: 2
             lambda_parent: 0.002
             lambda_daughter: 17
-            sigma: 10
+            sigma: 5
             seed: ${.......seed}
 
         req_pos_z:
@@ -125,7 +125,7 @@ rocks_settings:
             randomization_space: 2
             lambda_parent: 0.002
             lambda_daughter: 10
-            sigma: 10
+            sigma: 5
             seed: 15
 
         req_pos_z:

@@ -673,9 +673,12 @@ class GenerateProceduralMoonYard:
         """
 
         DEM = self.T.generateRandomTerrain(is_lab=self.is_lab, is_yard=self.is_yard)
+        
         coords, radius = self.D.run()
         DEM, background_mask, crater_mask, crater_ejecta_mask, craters_data = self.G.generateCraters(DEM, coords, radius)
         DEM = self.T.applyHighResolutionNoise(DEM)
+        print(f"Generated DEM shape: {DEM.shape}, background mask shape: {background_mask.shape}, crater mask shape: {crater_mask.shape}, ejecta mask shape: {crater_ejecta_mask.shape}")
+
         self._dem_init = DEM
         self._dem_delta = np.zeros_like(DEM)
         self._background_mask = background_mask
